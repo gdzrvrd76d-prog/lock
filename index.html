@@ -1,0 +1,330 @@
+<!-- height: 844; width: 390 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#060a07">
+<title>主人的锁 · 脚奴版</title>
+<style>
+:root{--bg:#060a07;--card:#0d1510;--line:#1d3326;--fg:#dff7e7;--dim:#6f8d7c;--acc:#39ff88;--warn:#ffb347;--bad:#ff5470}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#12301f,#060a07 58%) fixed;color:var(--fg);font-family:ui-rounded,"PingFang SC","HarmonyOS Sans SC",system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.brand{color:var(--acc);font-weight:800;font-size:13px}
+.lvl{border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--dim)}
+.head{display:flex;gap:12px;align-items:center;margin:12px 0 4px}
+.ring{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) 0deg,#152318 0deg)}
+.ring div{width:62px;height:62px;border-radius:50%;background:#081009;border:1px solid var(--line);display:grid;place-items:center;font:800 18px/1 ui-monospace,monospace;color:var(--acc)}
+.hmeta{flex:1;min-width:0}
+.lock{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.lock em{font:700 14px ui-monospace,monospace;color:var(--acc);margin-left:auto;font-style:normal}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 10px var(--bad);animation:bk 1.6s infinite}
+@keyframes bk{50%{opacity:.3}}
+.sub{font-size:11px;color:var(--dim);margin-top:4px;line-height:1.45}
+.pen{font-size:11px;color:var(--warn);margin-top:2px;font-family:ui-monospace,monospace}
+.msg{min-height:18px;margin:6px 2px 2px;font-size:12px;color:var(--warn)}
+.task{border:1px solid var(--line);background:linear-gradient(180deg,#0e1712,#0a110d);border-radius:16px;padding:12px;margin-top:10px}
+.task.done{border-color:#1f6b45;box-shadow:0 0 20px -12px var(--acc)}
+.task.done .tbody,.task.done .tdesc{display:none}
+.thead{display:flex;gap:10px;align-items:flex-start}
+.tno{font:800 11px/1 ui-monospace,monospace;color:#05130b;background:var(--acc);border-radius:6px;padding:5px;margin-top:2px;flex:none}
+.task.done .tno{background:#1f6b45;color:#e4ffee}
+.tname{font-weight:700;font-size:15px}
+.tdesc{font-size:12px;color:var(--dim);line-height:1.5;margin-top:2px}
+.dg{margin-left:auto;width:30px;height:30px;border-radius:9px;border:1px dashed #2a4a38;display:grid;place-items:center;font:800 14px ui-monospace,monospace;color:#3a5646;flex:none}
+.task.done .dg{border-style:solid;border-color:var(--acc);color:var(--acc);background:#0c2a1b}
+.tbody{margin-top:9px}
+.btn{border:1px solid var(--acc);background:#0f2a1c;color:var(--acc);font-family:inherit;font-weight:700;font-size:13px;padding:11px 12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.btn:active{transform:scale(.985)}
+.btn.gh{background:transparent;border-color:var(--line);color:var(--fg);font-weight:600}
+.btn.sm{font-size:11px;padding:7px 10px}
+.btn.hold{height:52px;font-size:14px}
+.btn.hold.on{background:#17452c;box-shadow:0 0 20px -6px var(--acc)}
+.quote{border-left:3px solid var(--acc);padding:6px 10px;font-size:13px;line-height:1.5;color:#effff5;background:#0a1710;border-radius:0 8px 8px 0}
+.ta{width:100%;margin-top:8px;background:#070d09;border:1px solid var(--line);border-radius:10px;color:var(--fg);font-family:inherit;font-size:14px;padding:9px;resize:none;outline:none}
+.ta:focus{border-color:var(--acc)}
+.mini{font-size:11px;color:var(--dim);font-family:ui-monospace,monospace}
+.bar{height:8px;border-radius:99px;background:#12221a;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f9c5d,var(--acc));transition:width .1s linear}
+.pad{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#0a120d}
+.pl{text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px}
+.code{display:flex;gap:12px;justify-content:center;margin-bottom:10px}
+.code i{width:50px;height:54px;border-radius:11px;border:1px solid var(--line);background:#070d09;display:grid;place-items:center;font:800 24px/1 ui-monospace,monospace;font-style:normal;color:var(--acc)}
+.code i.on{border-color:var(--acc);box-shadow:0 0 16px -6px var(--acc)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{height:46px;border-radius:12px;border:1px solid var(--line);background:#0c1510;color:var(--fg);font:800 19px ui-monospace,monospace;cursor:pointer}
+.keys button:active{background:#123c26;border-color:var(--acc)}
+.keys button.fn{font:600 12px inherit;color:var(--dim);font-family:inherit}
+.pool{margin-top:14px;border:1px dashed #2a4a38;border-radius:14px;padding:10px}
+.prow{display:flex;gap:8px;margin-top:6px}
+.prow label{flex:1}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.thumbs img{height:46px;border-radius:8px;border:1px solid var(--line);flex:none}
+.win{display:none;margin-top:14px;border:1px solid var(--acc);border-radius:16px;padding:16px;background:linear-gradient(180deg,#0d2b1b,#08130d);text-align:center}
+.win h2{margin:4px 0 6px;font-size:20px;color:var(--acc)}
+.win p{margin:2px 0;font-size:12px;color:var(--dim)}
+.stats{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.stats div{flex:1;border:1px solid var(--line);border-radius:11px;padding:8px 4px;background:#07100a}
+.stats b{display:block;font:800 16px ui-monospace,monospace;color:var(--acc)}
+.stats span{font-size:10px;color:var(--dim)}
+.win .btn{margin-top:8px}
+.rwd{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;justify-content:center;padding:18px;background:rgba(3,7,5,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rwd.show{display:flex}
+.rt{text-align:center;color:var(--acc);font-weight:800;font-size:14px;margin-bottom:10px}
+.rf{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;background:#000}
+.rpic{width:100%;max-height:58vh;object-fit:contain;display:block;transition:filter .5s,transform .5s}
+.rpic.blur{filter:blur(26px) saturate(1.4);transform:scale(1.08)}
+.rh{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#dfffe9;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.rtext{border:1px dashed var(--acc);border-radius:16px;padding:18px;font-size:14px;line-height:1.6;color:#eaffe;background:#08110b;text-align:center}
+.rwd .btn{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">🔒 主人的锁 · 脚奴版</div><div class="lvl" id="lvl">第 1 轮</div></div>
+<div class="head">
+  <div class="ring" id="ring"><div id="ringN">0/3</div></div>
+  <div class="hmeta">
+    <div class="lock"><span class="dot" id="dot"></span><span id="lockT">手机已锁</span><em id="clock">00:00</em></div>
+    <div class="sub" id="sub">过 3 关拿 3 位码，每关掉一张奖励；码输对才开锁。</div>
+    <div class="pen" id="pen">罚时 +0s</div>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+<div id="tasks"></div>
+<div class="pad" id="pad">
+  <div class="pl">输 3 位解锁码 · 错一次 +10s</div>
+  <div class="code" id="codeBox"><i></i><i></i><i></i></div>
+  <div class="keys" id="keys"></div>
+</div>
+<div class="pool">
+  <div class="mini" id="poolT">🎁 奖励池</div>
+  <div class="prow">
+    <label class="btn sm gh">＋ 塞自己的脚照当奖励<input id="pf" type="file" accept="image/*" multiple hidden></label>
+    <button class="btn sm gh" id="pclr" type="button" style="width:auto">清空自加</button>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<div class="win" id="win">
+  <div style="font-size:28px">🔓</div>
+  <h2>开锁批准</h2>
+  <p>主人的锁开了，截图汇报。</p>
+  <div class="stats"><div><b id="wT">00:00</b><span>本轮用时</span></div><div><b id="wP">+0s</b><span>累计罚时</span></div></div>
+  <button class="btn" id="next" type="button">下一轮（多按 15 秒）</button>
+  <button class="btn gh" id="reset" type="button">从头开始</button>
+</div>
+<div class="rwd" id="rwd"></div>
+<script>
+(function(){
+var PHRASE='我是主人的绿帽奴，脚归主人。';
+var BUILTIN='https://api.superbot.gg/gen/ccc263b8-f8d7-4f87-9046-e7f4e9c70dbf.png';
+var SK='gm_st_v3',PK='gm_pool_v1';
+var TIP=['乖。','手放回去。','主人在看。','别磨。','继续。'];
+var FB=['自己去相册翻一张最骚的脚照，盯 10 秒，心里谢主人。','把「脚归主人」发给任意聊天窗（发小号也算），做完回来盖印。','截图本页存进相册，改名「我认」。'];
+var st,pool=[],buf='',t3=null,t3on=false,t3left=0,t3tot=30,mt=null;
+function $(i){return document.getElementById(i);}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fresh(r){return{round:r||1,done:{},digits:sh([0,1,2,3,4,5,6,7,8,9]).slice(0,3),pen:0,startAt:Date.now(),elapsed:0,unlocked:false};}
+function save(){try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
+function secFor(){return 30+(st.round-1)*15;}
+function code(){return st.digits.join('');}
+function cnt(){var n=0;for(var k in st.done)if(st.done[k])n++;return n;}
+function mm(t){var s=Math.max(0,Math.floor(t/1000)),m=Math.floor(s/60);s%=60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function msg(t,d){var e=$('msg');e.textContent=t||'';clearTimeout(mt);if(t)mt=setTimeout(function(){e.textContent='';},d||3000);}
+function norm(s){return s.replace(/[\s，。,．.!！?？、；;：:"'“”‘’「」『』()（）]/g,'');}
+function fail(why){st.pen+=10;save();paint();msg(why+' 罚时 +10s。'+TIP[Math.floor(Math.random()*TIP.length)]);}
+
+function reward(slot,title){
+  var imgs=[BUILTIN].concat(pool),o=$('rwd'),h='<div class="rt">'+title+'</div>';
+  if(slot<imgs.length){
+    h+='<div class="rf"><img class="rpic blur" id="rp" src="'+imgs[slot]+'" alt=""><span class="rh" id="rh">点图揭开</span></div>';
+  }else{
+    h+='<div class="rtext">'+FB[(slot-imgs.length)%FB.length]+'</div>';
+  }
+  h+='<div class="btn" id="rok" role="button">收下 · 回来继续</div>';
+  o.innerHTML=h;o.classList.add('show');
+  var rp=$('rp');
+  if(rp)rp.addEventListener('click',function(){
+    rp.classList.toggle('blur');
+    $('rh').textContent=rp.classList.contains('blur')?'点图揭开':'再点糊回去';
+  });
+  $('rok').addEventListener('click',function(){o.classList.remove('show');o.innerHTML='';});
+}
+
+function setDone(id){
+  if(st.done[id])return;
+  st.done[id]=true;save();render();
+  var n={t1:1,t2:2,t3:3}[id];
+  reward({t1:0,t2:1,t3:2}[id]+(st.round-1),'✔ 第 '+n+' 关奖励 · 第 '+st.round+' 轮');
+}
+
+function render(){
+  var d=st.done,h='';
+  h+='<section class="task'+(d.t1?' done':'')+'"><div class="thead"><span class="tno">01</span><div><div class="tname">戴帽自拍'+(d.t1?' · 已盖印':'')+'</div><div class="tdesc">顶着点绿色（帽子 / 绿屏 / 绿袜子都行）拍一张，拍完就算过。</div></div><span class="dg">'+(d.t1?st.digits[0]:'?')+'</span></div>'+
+  (d.t1?'':'<div class="tbody"><label class="btn gh">📷 拍照 / 选图<input id="f1" type="file" accept="image/*" hidden></label></div>')+'</section>';
+  h+='<section class="task'+(d.t2?' done':'')+'"><div class="thead"><span class="tno">02</span><div><div class="tname">抄誓言'+(d.t2?' · 已盖印':'')+'</div><div class="tdesc">一个字一个字抄，标点随意。错一次 +10s。</div></div><span class="dg">'+(d.t2?st.digits[1]:'?')+'</span></div>'+
+  (d.t2?'':'<div class="tbody"><div class="quote">'+PHRASE+'</div><textarea id="ta" class="ta" rows="2" placeholder="逐字抄这里…"></textarea><div class="mini" id="taC" style="margin-top:4px">0 / '+norm(PHRASE).length+' 字</div><button class="btn" id="ok2" type="button" style="margin-top:8px">交卷</button></div>')+'</section>';
+  var s=secFor();
+  h+='<section class="task'+(d.t3?' done':'')+'"><div class="thead"><span class="tno">03</span><div><div class="tname">按住别放'+(d.t3?' · 已盖印':'')+'</div><div class="tdesc">'+s+' 秒按住不放，松手或切出去就清零 +10s。</div></div><span class="dg">'+(d.t3?st.digits[2]:'?')+'</span></div>'+
+  (d.t3?'':'<div class="tbody"><div class="bar"><i id="b3"></i></div><div class="mini" id="l3">剩 '+s+'s</div><button class="btn hold" id="h3" type="button" style="margin-top:8px">✊ 按住 '+s+' 秒</button></div>')+'</section>';
+  $('tasks').innerHTML=h;
+  bindTasks();
+  paint();
+}
+
+function bindTasks(){
+  var f=$('f1');
+  if(f)f.addEventListener('change',function(){
+    if(f.files&&f.files[0]){msg('照收下了。');setDone('t1');}
+  });
+  var ta=$('ta');
+  if(ta){
+    ta.addEventListener('input',function(){$('taC').textContent=norm(ta.value).length+' / '+norm(PHRASE).length+' 字';});
+    $('ok2').addEventListener('click',function(){
+      if(norm(ta.value)===norm(PHRASE))setDone('t2');
+      else fail('抄错了。');
+    });
+  }
+  var hb=$('h3');
+  if(hb){
+    t3tot=secFor();t3left=t3tot;t3on=false;
+    var stop=function(why){
+      if(t3){clearInterval(t3);t3=null;}
+      t3on=false;hb.classList.remove('on');t3left=t3tot;
+      var b=$('b3'),l=$('l3');if(b)b.style.width='0%';if(l)l.textContent='剩 '+Math.ceil(t3left)+'s';
+      if(why)fail(why);
+    };
+    window.__stop3=stop;
+    hb.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      if(t3on||st.done.t3)return;
+      t3on=true;hb.classList.add('on');
+      t3=setInterval(function(){
+        if(!$('h3')){clearInterval(t3);t3=null;return;}
+        t3left-=0.1;
+        var b=$('b3'),l=$('l3');
+        if(b)b.style.width=Math.max(0,(1-t3left/t3tot)*100)+'%';
+        if(l)l.textContent='剩 '+Math.max(0,Math.ceil(t3left))+'s';
+        if(t3left<=0){clearInterval(t3);t3=null;t3on=false;setDone('t3');}
+      },100);
+    });
+    var up=function(){if(t3on&&t3left>0.05)stop('松手了。');};
+    hb.addEventListener('pointerup',up);
+    hb.addEventListener('pointercancel',up);
+    hb.addEventListener('pointerleave',up);
+  }
+}
+
+function paint(){
+  var n=cnt();
+  $('ring').style.background='conic-gradient(var(--acc) '+n/3*360+'deg,#152318 0deg)';
+  $('ringN').textContent=n+'/3';
+  $('lvl').textContent='第 '+st.round+' 轮';
+  $('pen').textContent='罚时 +'+st.pen+'s';
+  $('wP').textContent='+'+st.pen+'s';
+  if(st.unlocked){
+    $('lockT').textContent='已开锁';
+    $('sub').textContent='主人的锁开了，去截图汇报。';
+    $('dot').style.background='var(--acc)';$('dot').style.animation='none';
+  }else if(n>=3){
+    $('sub').textContent='三关全亮，最下面输那 3 位码。';
+  }else{
+    $('sub').textContent='过 3 关拿 3 位码，每关掉一张奖励。';
+  }
+}
+
+function paintBuf(){var c=$('codeBox').children;for(var i=0;i<3;i++){c[i].textContent=buf[i]||'';c[i].className=buf[i]?'on':'';}}
+
+function buildKeys(){
+  var k=$('keys'),h='',i;
+  for(i=1;i<=9;i++)h+='<button type="button" data-k="'+i+'">'+i+'</button>';
+  h+='<button type="button" class="fn" data-k="C">重输</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="B">⌫</button>';
+  k.innerHTML=h;
+  k.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||st.unlocked)return;
+    var dd=b.getAttribute('data-k');
+    if(dd==='C'){buf='';paintBuf();return;}
+    if(dd==='B'){buf=buf.slice(0,-1);paintBuf();return;}
+    if(buf.length>=3)return;
+    buf+=dd;paintBuf();
+    if(buf.length===3){
+      if(buf===code())unlock();
+      else{buf='';paintBuf();fail('码不对。');}
+    }
+  });
+}
+
+function unlock(){
+  st.unlocked=true;st.elapsed=Date.now()-st.startAt;save();
+  $('pad').style.display='none';
+  $('wT').textContent=mm(st.elapsed);
+  $('win').style.display='block';
+  paint();
+  reward(3+(st.round-1),'🔓 终极奖励 · 门开了');
+}
+
+function renderPool(){
+  $('poolT').textContent='🎁 奖励池：'+(pool.length+1)+' 张（主人底图 + 你塞的 '+pool.length+' 张）';
+  var h='<img src="'+BUILTIN+'" alt="">',i;
+  for(i=0;i<pool.length;i++)h+='<img src="'+pool[i]+'" alt="">';
+  $('thumbs').innerHTML=h;
+}
+
+function addFiles(files){
+  Array.prototype.forEach.call(files,function(f){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var s=Math.min(1,900/Math.max(im.width,im.height));
+        var cv=document.createElement('canvas');
+        cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        var np=pool.concat([cv.toDataURL('image/jpeg',.72)]);
+        try{localStorage.setItem(PK,JSON.stringify(np));pool=np;renderPool();msg('塞进去了，下一关抽它。');}
+        catch(e){msg('存不下了，先「清空自加」或换张小图。');}
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+}
+
+function tick(){if(st.unlocked){$('clock').textContent=mm(st.elapsed);return;}$('clock').textContent=mm(Date.now()-st.startAt);}
+
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden&&!st.unlocked){
+    if(t3on&&window.__stop3)window.__stop3('人切出去了。');
+    else if(!st.done.t3)fail('人切出去了。');
+  }
+});
+
+$('pf').addEventListener('change',function(){
+  if(this.files&&this.files.length){addFiles(this.files);this.value='';}
+});
+$('pclr').addEventListener('click',function(){
+  pool=[];try{localStorage.removeItem(PK);}catch(e){}renderPool();msg('自加的清完了，只剩主人底图。');
+});
+$('next').addEventListener('click',function(){
+  st=fresh(st.round+1);save();buf='';
+  $('win').style.display='none';$('pad').style.display='block';
+  paintBuf();render();msg('第 '+st.round+' 轮：按 '+secFor()+' 秒，码已重洗。');
+});
+$('reset').addEventListener('click',function(){
+  st=fresh(1);save();buf='';
+  $('win').style.display='none';$('pad').style.display='block';
+  paintBuf();render();msg('清零，第 1 轮重来。');
+});
+
+try{var o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&o.digits&&o.digits.length===3)st=o;}catch(e){}
+if(!st)st=fresh(1);
+try{var p=JSON.parse(localStorage.getItem(PK)||'[]');if(Array.isArray(p))pool=p;}catch(e){pool=[];}
+buildKeys();renderPool();
+if(st.unlocked){$('pad').style.display='none';$('win').style.display='block';$('wT').textContent=mm(st.elapsed||0);}
+render();paintBuf();tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
