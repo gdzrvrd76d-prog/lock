@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#060a07">
-<title>主人的锁 · 处刑版</title>
+<title>主人的锁 · 绿帽剧情版</title>
 <style>
 :root{--bg:#060a07;--card:#0d1510;--line:#1d3326;--fg:#dff7e7;--dim:#6f8d7c;--acc:#39ff88;--warn:#ffb347;--bad:#ff5470}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,7 +39,7 @@ body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#12301f,#060a07 58
 .tbody{margin-top:9px}
 .btn{border:1px solid var(--acc);background:#0f2a1c;color:var(--acc);font-family:inherit;font-weight:700;font-size:13px;padding:11px 12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
 .btn:active{transform:scale(.985)}
-.btn[disabled]{opacity:.45}
+.btn[disabled]{opacity:.42}
 .btn.gh{background:transparent;border-color:var(--line);color:var(--fg);font-weight:600}
 .btn.sm{font-size:11px;padding:7px 10px}
 .btn.hold{height:52px;font-size:14px}
@@ -55,8 +55,8 @@ body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#12301f,#060a07 58
 .card.hot{border-style:solid;border-color:var(--acc);color:#effff5}
 .pad{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#0a120d}
 .pl{text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px}
-.code{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
-.code i{width:40px;height:50px;border-radius:10px;border:1px solid var(--line);background:#070d09;display:grid;place-items:center;font:800 20px/1 ui-monospace,monospace;font-style:normal;color:var(--acc)}
+.code{display:flex;gap:4px;justify-content:center;margin-bottom:10px}
+.code i{width:27px;height:40px;border-radius:8px;border:1px solid var(--line);background:#070d09;display:grid;place-items:center;font:800 14px/1 ui-monospace,monospace;font-style:normal;color:var(--acc)}
 .code i.on{border-color:var(--acc);box-shadow:0 0 16px -6px var(--acc)}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .keys button{height:46px;border-radius:12px;border:1px solid var(--line);background:#0c1510;color:var(--fg);font:800 19px ui-monospace,monospace;cursor:pointer}
@@ -64,23 +64,28 @@ body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#12301f,#060a07 58
 .keys button.fn{font:600 12px inherit;color:var(--dim);font-family:inherit}
 .pool{margin-top:14px;border:1px dashed #2a4a38;border-radius:14px;padding:10px}
 .prow{display:flex;gap:8px;margin-top:6px}
-.prow label{flex:1}
+.prow label,.prow button{flex:1}
 .thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
 .thumbs img{height:46px;border-radius:8px;border:1px solid var(--line);flex:none}
+.po{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px;display:none}
 .win{display:none;margin-top:14px;border:1px solid var(--acc);border-radius:16px;padding:16px;background:linear-gradient(180deg,#0d2b1b,#08130d);text-align:center}
 .win h2{margin:4px 0 6px;font-size:20px;color:var(--acc)}
 .win p{margin:2px 0;font-size:12px;color:var(--dim)}
 .stats{display:flex;gap:8px;justify-content:center;margin:12px 0}
 .stats div{flex:1;border:1px solid var(--line);border-radius:11px;padding:8px 4px;background:#07100a}
-.stats b{display:block;font:800 16px ui-monospace,monospace;color:var(--acc)}
+.stats b{display:block;font:800 15px ui-monospace,monospace;color:var(--acc)}
 .stats span{font-size:10px;color:var(--dim)}
 .win .btn{margin-top:8px}
-.rwd{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;justify-content:center;padding:18px;background:rgba(3,7,5,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rwd{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;justify-content:center;padding:18px;background:rgba(3,7,5,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto}
 .rwd.show{display:flex}
 #eov{z-index:20}
+#dark{z-index:40;background:#000}
 .rt{text-align:center;color:var(--acc);font-weight:800;font-size:14px;margin-bottom:10px}
+.stg{border:1px solid #1f6b45;background:#08150e;border-radius:13px;padding:10px;margin-bottom:10px}
+.sth{font-size:12px;font-weight:800;color:var(--acc);margin-bottom:5px}
+.stp{font-size:13px;line-height:1.55;color:#cfeeda}
 .rf{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;background:#000}
-.rpic{width:100%;max-height:58vh;object-fit:contain;display:block;transition:filter .5s,transform .5s}
+.rpic{width:100%;max-height:48vh;object-fit:contain;display:block;transition:filter .5s,transform .5s}
 .rpic.blur{filter:blur(26px) saturate(1.4);transform:scale(1.08)}
 .rh{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#dfffe9;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px;white-space:nowrap}
 .rtext{border:1px dashed var(--acc);border-radius:16px;padding:16px;font-size:14px;line-height:1.6;color:#eaffe;background:#08110b;text-align:center}
@@ -89,43 +94,45 @@ body{margin:0;background:radial-gradient(120% 70% at 50% -10%,#12301f,#060a07 58
 .dmd.show{display:flex}
 .dmd b{flex:1;font-size:12px;font-weight:600;color:#ffe9c4;line-height:1.45}
 .dmd button{border:1px solid var(--warn);background:#2a1c05;color:var(--warn);font-family:inherit;font-weight:800;font-size:12px;padding:9px 13px;border-radius:10px;flex:none}
+.dkbig{font:800 96px/1 ui-monospace,monospace;color:var(--acc);text-align:center;margin:16px 0}
 </style>
 </head>
 <body>
-<div class="top"><div class="brand">🔒 主人的锁 · 处刑版</div><div class="lvl" id="lvl">第 1 轮</div></div>
+<div class="top"><div class="brand">🔒 主人的锁 · 绿帽剧情版</div><div class="lvl" id="lvl">第 1 轮</div></div>
 <div class="head">
-  <div class="ring" id="ring"><div id="ringN">0/6</div></div>
+  <div class="ring" id="ring"><div id="ringN">0/10</div></div>
   <div class="hmeta">
     <div class="lock"><span class="dot" id="dot"></span><span id="lockT">手机已锁</span><em id="clock">00:00</em></div>
-    <div class="sub" id="sub">过 6 关拿 6 位码；切出去被抓；主人随时抽查。</div>
-    <div class="pen" id="pen">罚时 +0s · 逃跑 0 次</div>
+    <div class="sub" id="sub">10 关 10 位码：每关掉一段剧情 + 一张奖励。</div>
+    <div class="pen" id="pen">罚时 +0s · 逃跑 0 · 耻度 0</div>
   </div>
 </div>
 <div class="msg" id="msg"></div>
 <div id="tasks"></div>
 <div class="pad" id="pad">
-  <div class="pl">输 6 位解锁码 · 错一次 +10s</div>
-  <div class="code" id="codeBox"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pl">输 10 位解锁码 · 错一次 +10s</div>
+  <div class="code" id="codeBox"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="keys" id="keys"></div>
 </div>
 <div class="pool">
   <div class="mini" id="poolT">🎁 奖励池</div>
   <div class="prow">
     <label class="btn sm gh">＋ 塞自己的脚照当奖励<input id="pf" type="file" accept="image/*" multiple hidden></label>
-    <button class="btn sm gh" id="pclr" type="button" style="width:auto">清空自加</button>
+    <button class="btn sm gh" id="pclr" type="button">清空自加</button>
   </div>
   <div class="thumbs" id="thumbs"></div>
 </div>
 <div class="win" id="win">
   <div style="font-size:28px">🔓</div>
   <h2>开锁批准</h2>
-  <p>主人的锁开了，截图汇报。</p>
-  <div class="stats"><div><b id="wT">00:00</b><span>本轮用时</span></div><div><b id="wP">+0s</b><span>累计罚时</span></div><div><b id="wE">0</b><span>逃跑次数</span></div></div>
-  <button class="btn" id="next" type="button">下一轮（更要紧）</button>
+  <p>主人的锁开了，截屏汇报。</p>
+  <div class="stats"><div><b id="wT">00:00</b><span>本轮用时</span></div><div><b id="wP">+0s</b><span>累计罚时</span></div><div><b id="wS">0</b><span>耻度</span></div></div>
+  <button class="btn" id="next" type="button">下一轮（剧情续上）</button>
   <button class="btn gh" id="reset" type="button">从头开始</button>
 </div>
 <div class="rwd" id="rwd"></div>
 <div class="rwd" id="eov"></div>
+<div class="rwd" id="dark"></div>
 <div class="dmd" id="dmd"><b id="dmdT"></b><button id="dmdOk" type="button">遵命</button></div>
 <script>
 (function(){
@@ -135,29 +142,74 @@ var PHRASES=[
   '我跪在这里等主人的码，主人的话就是我的码。',
   '没主人的允许我不开机，开了就自己加罚。',
   '我是主人的狗，主人不点头我就一直跪着。',
+  '阿凯在屋里，我在门外，帽子戴正不许歪。',
   '我的脚只配踩在主人脚下，手做完任务才配摸手机。',
-  '逃一次跪十分钟，偷看一眼心里喊一声主人。'
+  '逃一次跪十分钟，偷看一眼心里喊一声主人。',
+  '主人在里面，我在外面，手机锁着，我绿着。'
 ];
 var SENT5='我是主人的脚奴，请主人开恩，我不敢再磨。';
+var LIN9=[
+  '我看完了，还是绿的，请主人继续。',
+  '阿凯的手比我乖，我跪着看，不抢。',
+  '帽子戴正了，脚摆好了，请主人赏。',
+  '我数到十了，一个没漏，请主人查。',
+  '主人的脚踩在别人腿上，我数着秒数。',
+  '我在门外跪着，门里的声音一句没漏。'
+];
+var READS=[
+  '我是主人的绿帽奴，脚和手机都归主人管，请主人看紧我。',
+  '我跪好了，不敢偷偷玩手机，主人随时抽查我。',
+  '我是主人的狗，脚趾头都是主人的，没码不准起来。',
+  '我自愿被锁，越丢人越乖，请主人继续管我。',
+  '我的脚摆好了，请主人赏我下一张，我念三遍谢谢主人。',
+  '我不跑了，跑一次多跪十分钟，请主人开恩。',
+  '阿凯来的时候我端水，阿凯走的时候我收拾，帽子不许摘。',
+  '门关着，我在外面，听见什么都只许数数。'
+];
 var CARDS=[
   '跪直，手机放地上，额头贴地 15 秒，屏幕朝下，回来才盖印。',
   '对着手机出声念三遍：「我是主人的绿帽奴，脚都归主人。」',
   '把手机举到嘴边，亲屏幕上的奖励图一下，说「谢谢主人赏」。',
   '翻出最骚的一张脚照凑近屏幕，一个脚趾一个脚趾数，数完才算。',
-  '把任意聊天窗的备注改成「主人」，头像换成绿锁截图。',
-  '给主人发一条「我现在跪着，请主人管我」，发小号也算。',
+  '去微信/QQ 发一条只自己可见的朋友圈：「锁机中，脚归主人，勿扰。」保持到解锁。',
+  '把签名/状态改成「🔒 等主人点头」，截图再改回来。',
+  '把「脚归主人」复制进剪贴板，粘到任意聊天框的草稿里，别发出去，截图。',
+  '把手机亮度拉到最亮，贴在自己小腿上放 20 秒，别动。',
+  '开前置录像 5 秒，只念一句「我跪好了等主人」，录完留着别删。',
   '趴下去把手机放地上，用鼻尖点一下屏幕，点完才算做完。',
   '脱了袜子光脚踩地板 30 秒，脚趾一个都不许动。',
   '对屏幕说十遍「我是主人的狗」，越说越小声，最后一遍几乎听不见。',
-  '把「脚归主人」打进备忘录置顶，再截屏发给主人。',
+  '把「手机归主人」打进备忘录置顶，再截屏发给主人。',
   '双手举高手机，原地转三圈，转完再盖印。',
   '跪坐好，头顶枕头或书 20 秒，掉了从头来。',
   '把手机塞进被子闷 10 秒，拿出来先喊「主人我出来了」。',
   '开前置摄像头对自己吐舌头 5 秒，然后回来盖印。',
-  '在任意输入框打「我服从」，截屏，删掉。',
+  '在任意输入框打「我服从」截屏，删掉。',
   '小声背一遍：绿帽戴好、脚摆好、等主人点头。背完才行。',
   '把耳机或充电线绕脚踝一圈，保持到下一关。',
-  '抬头挺胸，对着天花板说「主人我乖乖的」，说三遍。'
+  '抬头挺胸，对着天花板说「主人我乖乖的」，说三遍。',
+  '把「主人」两个字设成手机闹钟名字，明早响一次。',
+  '对着屏幕的耻度数字念出来，再补一句「还不够，请主人加」。',
+  '把一张自己的脚照设成锁屏，解锁后回来盖印。',
+  '录一段 8 秒语音，内容「我是脚奴，请主人放我」，发给小号。',
+  '把手机夹在膝盖中间跪 20 秒，掉了重来。',
+  '在备忘录写「今天我被锁在手机里」，写完截屏。',
+  '用两只脚趾夹住一根头发，保持 15 秒不许掉。',
+  '把手机放进鞋里踩 3 秒，拿出来闻一下再说「原谅我」。',
+  '对着屏幕亲吻自己的手指，说「这是主人的手」。',
+  '跪着把手机举过头顶 25 秒，屏幕朝上让主人看你脸。',
+  '对屏幕念：「我越丢人越乖，请主人继续。」念两遍。',
+  '把这条复制到剪贴板：「🟢脚归主人，手机归主人」，粘到任意群里立刻撤回，截图。',
+  '把帽子戴正，对着屏幕说「我绿得正好」，说三遍。',
+  '想象阿凯坐在沙发上、你跪在脚边，低头数十根脚趾，数完盖印。',
+  '把手机塞进袜子里踩 10 秒，拿出来贴脸上说「我闻到了」。',
+  '给主人发一句：「阿凯来了记得叫我端水。」发小号也算。',
+  '录 6 秒语音：「我在门外，请主人用大声点。」',
+  '把「绿帽ing」写在手背，拍照存相册。',
+  '转身背对屏幕跪 8 秒，中间不许回头。',
+  '对着手机讲两遍：「今晚谁在主人房里，我都认。」',
+  '把手机横过来当托盘，双手托着站 15 秒，别晃。',
+  '默数 20 下心跳，数完再盖印。'
 ];
 var DEMAND=[
   '跪正，头低下，说「主人我乖」。',
@@ -169,7 +221,36 @@ var DEMAND=[
   '把手机贴在脸上 3 秒。',
   '用鼻尖碰一下屏幕。',
   '把两只脚并拢，脚趾抓地三下。',
-  '低头看屏幕，说「谢谢主人管我」。'
+  '低头看屏幕，说「谢谢主人管我」。',
+  '把「脚归主人」四个字念两遍。',
+  '说一句「主人检查我，我跪着」。',
+  '对着屏幕翻个白眼再叫主人。',
+  '把手机举高，露一下你现在的姿势。',
+  '说「我跑不掉，手机也是主人的」。',
+  '小声亲一下屏幕，再说「谢谢主人」。',
+  '说「阿凯来了我端水」。',
+  '把帽子按正，说「我绿得正好」。',
+  '小声数五根脚趾。',
+  '说「我在门外等」。',
+  '把手机贴耳边听三秒，说「听见了」。',
+  '低头，说「主人用大声点」。'
+];
+var RANT=[
+  '主人的脚在阿凯腿上…','你再数一遍…','帽子歪了…','别抬头…','忍住…','数到十…','还在看…','手机拿稳…','门没关…','嘴里念谢谢…'
+];
+var STORY=[
+  {h:'第一幕 · 消息来了',p:'主人发来一句：「今晚阿凯要来。帽子戴正，跪着玩你的手机，听见什么都不许抬头。」你还没来得及回，屏幕已经锁上了。'},
+  {h:'第二幕 · 门口的鞋',p:'门开了。阿凯的鞋脱在门口，主人的脚从你眼前走过去，脚背贴着你的膝盖停了一秒。你数着：一、二、三。'},
+  {h:'第三幕 · 沙发',p:'沙发那边两个人的声音越来越近。主人让你把手机音量开到最大，用念白盖住——念错一个字，多跪一分钟。',a:'开到最大，乖乖念',b:'偷偷把手机扣在地上'},
+  {h:'第四幕 · 脚边',p:'主人的脚搭在阿凯腿上，让你凑近看，看清楚每一根脚趾甲的颜色，然后回来在手机上复述。'},
+  {h:'第五幕 · 数数',p:'主人要你数：「阿凯的手在主人腰上，一；在主人腿上，二……」数到十才准盖印，数乱了从头数。'},
+  {h:'第六幕 · 帽子',p:'主人把帽子往你头上按了按：「戴正，别歪。你在旁边看着，就是今晚最乖的。」你点了下头，手机震了一下。'},
+  {h:'第七幕 · 不许出声',p:'沙发那边安静了三秒，主人叫你：「出声。」你想说「谢谢主人」，结果只挤出一声「嗯」。罚你把这句多抄一遍。',a:'抄两遍，更乖',b:'小声嘟囔「凭什么」'},
+  {h:'第八幕 · 只准看脚',p:'主人让阿凯把脚搭上来，你跪着看，只准看脚，不准看脸。你眼睛发酸也不敢眨。'},
+  {h:'第九幕 · 发出去',p:'主人说：「发一条。」你把认罪海报存进相册，屏保换成今晚这张，明早自己睁眼就看见。'},
+  {h:'第十幕 · 收尾',p:'阿凯走了。主人把脚放在你手边：「手机给你五分钟，把码输完，再来跪着汇报。」'},
+  {h:'第十一幕 · 下次',p:'主人说下次带两个人来，让你站门口报数。你把这句话抄进备忘录，罚时也一起抄上。'},
+  {h:'第十二幕 · 明早',p:'主人把闹钟名改成「阿凯今晚还来」，说明早一响你就得跪。',a:'改成这个名字',b:'假装没听见'}
 ];
 var FB=[
   '自己去相册翻一张最骚的脚照，盯 10 秒，心里谢主人。',
@@ -180,12 +261,12 @@ var FB=[
   '把自己的脚拍一张，存进奖励池，下一关抽它。'
 ];
 var TIP=['乖。','手放回去。','主人在看。','别磨。','跑了就得挨罚。'];
-var SK='gm_st_v6',PK='gm_pool_v1';
-var st,pool=[],buf='',t3=null,t3on=false,t3left=0,t3tot=30,t6t=null,mt=null,iv4=null,hdAt=0,prevT='',AC=null;
+var SK='gm_st_v10',PK='gm_pool_v1',N=10;
+var st,pool=[],buf='',t3=null,t3on=false,t3left=0,t3tot=30,t6t=null,t10t=null,r10=null,mt=null,iv4=null,hdAt=0,prevT='',AC=null,tt7=null,wl=null,dkT=null;
 var dmdOn=false,dmdLeft=0,dmdTxt='',nextDmd=0;
 function $(i){return document.getElementById(i);}
 function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function fresh(r){r=r||1;return{round:r,done:{},digits:sh([0,1,2,3,4,5,6,7,8,9]).slice(0,6),pen:0,esc:0,phrase:PHRASES[(r-1)%PHRASES.length],c4:null,c4At:0,startAt:Date.now(),elapsed:0,unlocked:false};}
+function fresh(r){r=r||1;return{round:r,done:{},digits:sh([0,1,2,3,4,5,6,7,8,9]).slice(0,N),pen:0,esc:0,shame:0,phrase:PHRASES[(r-1)%PHRASES.length],read:READS[(r-1)%READS.length],line:LIN9[(r-1)%LIN9.length],c4:null,c4At:0,startAt:Date.now(),elapsed:0,unlocked:false};}
 function save(){try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
 function secFor(){return 30+(st.round-1)*15;}
 function hold6(){return 3+(st.round-1);}
@@ -194,36 +275,47 @@ function cnt(){var n=0;for(var k in st.done)if(st.done[k])n++;return n;}
 function mm(t){var s=Math.max(0,Math.floor(t/1000)),m=Math.floor(s/60);s%=60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
 function msg(t,d){var e=$('msg');e.textContent=t||'';clearTimeout(mt);if(t)mt=setTimeout(function(){e.textContent='';},d||3000);}
 function norm(s){return s.replace(/[\s，。,．.!！?？、；;：:"'“”‘’「」『』()（）·]/g,'');}
+function nowStr(){var d=new Date(),p=function(n){return(n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function beep(f,n){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();for(var i=0;i<(n||1);i++){var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f||880;o.connect(g);g.connect(AC.destination);var t=AC.currentTime+i*0.22;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);o.start(t);o.stop(t+0.2);}}catch(e){}}
-document.addEventListener('pointerdown',function(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}},{once:true});
-function fail(why){st.pen+=10;save();paint();msg(why+' 罚时 +10s。'+TIP[Math.floor(Math.random()*TIP.length)]);beep(180,1);}
+function speech(t,cb){try{if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return cb&&cb();var u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=0.92;u.pitch=1.02;if(cb)u.onend=cb;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){if(cb)cb();}}
+function wake(){try{if('wakeLock' in navigator&&navigator.wakeLock&&!wl){navigator.wakeLock.request('screen').then(function(l){wl=l;}).catch(function(){});}}catch(e){}}
+function fail(why,add){st.pen+=(add||10);save();paint();msg(why+' 罚时 +'+(add||10)+'s。'+TIP[Math.floor(Math.random()*TIP.length)]);beep(180,1);}
 
-function reward(slot,title){
+function reward(slot,title,s){
   var imgs=[BUILTIN].concat(pool),o=$('rwd'),h='<div class="rt">'+title+'</div>';
+  if(s)h+='<div class="stg"><div class="sth">📖 '+s.h+'</div><div class="stp">'+s.p+'</div></div>';
   if(slot<imgs.length){
     h+='<div class="rf"><img class="rpic blur" id="rp" src="'+imgs[slot]+'" alt=""><span class="rh" id="rh">点图揭开</span></div>';
   }else{
     h+='<div class="rtext">'+FB[(slot-imgs.length)%FB.length]+'</div>';
   }
+  if(s&&s.a)h+='<div class="prow" style="margin-top:10px"><button class="btn sm gh" id="sca" type="button">'+s.a+'</button><button class="btn sm gh" id="scb" type="button">'+s.b+'</button></div>';
   h+='<div class="btn" id="rok" role="button">收下 · 回来继续</div>';
   o.innerHTML=h;o.classList.add('show');
   var rp=$('rp');
   if(rp)rp.addEventListener('click',function(){rp.classList.toggle('blur');$('rh').textContent=rp.classList.contains('blur')?'点图揭开':'再点糊回去';});
+  if(s&&s.a){
+    var a=$('sca'),b=$('scb');
+    a.addEventListener('click',function(){st.shame+=6;st.pen+=5;save();paint();a.textContent='✔ 你真乖（耻度+6 罚时+5s）';b.disabled=true;a.disabled=true;beep(990,1);});
+    b.addEventListener('click',function(){st.shame+=12;st.pen+=20;save();paint();b.textContent='✔ 犟嘴被罚（耻度+12 罚时+20s）';a.disabled=true;b.disabled=true;beep(180,2);});
+  }
   $('rok').addEventListener('click',function(){o.classList.remove('show');o.innerHTML='';});
 }
 
 function setDone(id){
   if(st.done[id])return;
-  st.done[id]=true;save();render();beep(990,1);
-  var slot={t1:0,t2:1,t3:2,t4:3,t5:4,t6:5}[id]+(st.round-1);
-  var no={t1:1,t2:2,t3:3,t4:4,t5:5,t6:6}[id];
-  reward(slot,'✔ 第 '+no+' 关奖励 · 第 '+st.round+' 轮');
+  st.done[id]=true;st.shame+=15+st.round*5;save();render();beep(990,1);wake();
+  var idx={t1:0,t2:1,t3:2,t4:3,t5:4,t6:5,t7:6,t8:7,t9:8,t10:9}[id];
+  reward(idx+(st.round-1),'✔ 第 '+(idx+1)+' 关奖励 · 第 '+st.round+' 轮',STORY[((st.round-1)*10+idx)%STORY.length]);
 }
 
 function render(){
   if(t3){clearInterval(t3);t3=null;}
   if(iv4){clearInterval(iv4);iv4=null;}
   if(t6t){clearTimeout(t6t);t6t=null;}
+  if(tt7){clearTimeout(tt7);tt7=null;}
+  if(t10t){clearTimeout(t10t);t10t=null;}
+  if(r10){clearInterval(r10);r10=null;}
   t3on=false;
   var d=st.done,h='';
   h+='<section class="task'+(d.t1?' done':'')+'"><div class="thead"><span class="tno">01</span><div><div class="tname">戴帽自拍'+(d.t1?' · 已盖印':'')+'</div><div class="tdesc">顶绿色（帽子/绿衣/袜子）拍一张；脚趾入镜更骚。</div></div><span class="dg">'+(d.t1?st.digits[0]:'?')+'</span></div>'+
@@ -238,7 +330,7 @@ function render(){
 
   var body4='';
   if(!st.c4){
-    body4='<div class="tbody"><button class="btn" id="d4" type="button">🎴 抽 3 张处刑卡</button></div>';
+    body4='<div class="tbody"><button class="btn" id="d4" type="button">🎴 抽 3 张处刑卡（43 张池）</button></div>';
   }else{
     body4='<div class="tbody"><div class="cards">';
     for(var i=0;i<st.c4.length;i++)body4+='<div class="card hot">'+(i+1)+'. '+st.c4[i]+'</div>';
@@ -252,6 +344,19 @@ function render(){
   var s6=hold6();
   h+='<section class="task'+(d.t6?' done':'')+'"><div class="thead"><span class="tno">06</span><div><div class="tname">长按请示'+(d.t6?' · 已盖印':'')+'</div><div class="tdesc">按住 '+s6+' 秒，小声念「请主人放我」。松手重来。</div></div><span class="dg">'+(d.t6?st.digits[5]:'?')+'</span></div>'+
   (d.t6?'':'<div class="tbody"><button class="btn hold" id="h6" type="button">🖐 按住 '+s6+' 秒请示</button></div>')+'</section>';
+
+  h+='<section class="task'+(d.t7?' done':'')+'"><div class="thead"><span class="tno">07</span><div><div class="tname">出声跟念'+(d.t7?' · 已盖印':'')+'</div><div class="tdesc">手机替主人念一遍，你必须跟着小声念完，才给盖印。</div></div><span class="dg">'+(d.t7?st.digits[6]:'?')+'</span></div>'+
+  (d.t7?'':'<div class="tbody"><div class="quote">📢 '+st.read+'</div><button class="btn" id="sp7" type="button" style="margin-top:8px">🔊 播放并跟念</button><button class="btn" id="ok7" type="button" style="margin-top:8px" disabled>我念完了 · 盖印</button></div>')+'</section>';
+
+  h+='<section class="task'+(d.t8?' done':'')+'"><div class="thead"><span class="tno">08</span><div><div class="tname">认罪海报 · 复制发帖'+(d.t8?' · 已盖印':'')+'</div><div class="tdesc">生成海报存相册，再把发帖文案复制走，才能盖印。</div></div><span class="dg">'+(d.t8?st.digits[7]:'?')+'</span></div>'+
+  (d.t8?'':'<div class="tbody"><button class="btn" id="mk8" type="button">🖼 生成认罪海报</button><img id="po" class="po" alt="认罪海报"><div class="mini" id="poH" style="margin-top:6px;display:none">长按海报保存，或直接截屏。</div><button class="btn" id="cp8" type="button" style="margin-top:8px" disabled>📋 复制发帖文案</button><button class="btn" id="s8" type="button" style="margin-top:8px" disabled>已复制 · 盖印</button></div>')+'</section>';
+
+  h+='<section class="task'+(d.t9?' done':'')+'"><div class="thead"><span class="tno">09</span><div><div class="tname">对门里回话'+(d.t9?' · 已盖印':'')+'</div><div class="tdesc">当作主人就在门里，把下面这句一句不漏打出来，错字 +10s。</div></div><span class="dg">'+(d.t9?st.digits[8]:'?')+'</span></div>'+
+  (d.t9?'':'<div class="tbody"><div class="quote">🚪 '+st.line+'</div><textarea id="tc" class="ta" rows="2" placeholder="回话打这里…" autocapitalize="off" autocomplete="off"></textarea><div class="mini" id="tcC" style="margin-top:4px">0 / '+norm(st.line).length+' 字</div><button class="btn" id="ok9" type="button" style="margin-top:8px">隔着门递进去</button></div>')+'</section>';
+
+  var s10=hold6()+2;
+  h+='<section class="task'+(d.t10?' done':'')+'"><div class="thead"><span class="tno">10</span><div><div class="tname">绿帽盖印'+(d.t10?' · 已盖印':'')+'</div><div class="tdesc">按住 '+s10+' 秒，屏上那些句子你心里跟着念；松手重来。</div></div><span class="dg">'+(d.t10?st.digits[9]:'?')+'</span></div>'+
+  (d.t10?'':'<div class="tbody"><button class="btn hold" id="h10" type="button">🟢 按住绿帽盖印 '+s10+' 秒</button></div>')+'</section>';
 
   $('tasks').innerHTML=h;
   bindTasks();
@@ -323,15 +428,106 @@ function bindTasks(){
     var cut=function(){if(t6t){clearTimeout(t6t);t6t=null;h6.classList.remove('on');msg('还没够，重新按。');}};
     h6.addEventListener('pointerup',cut);h6.addEventListener('pointercancel',cut);h6.addEventListener('pointerleave',cut);
   }
+  var sp7=$('sp7'),ok7=$('ok7');
+  if(sp7){
+    sp7.addEventListener('click',function(){
+      if(sp7.dataset.p)return;sp7.dataset.p='1';sp7.disabled=true;sp7.textContent='🔊 跟着念…（别出声偷懒）';
+      var fin=function(){if(sp7.dataset.p!=='1')return;sp7.dataset.p='2';sp7.textContent='✔ 手机念完了';if(ok7)ok7.disabled=false;};
+      speech(st.read,fin);
+      tt7=setTimeout(fin,Math.max(2600,st.read.length*300)+2600);
+    });
+    ok7.addEventListener('click',function(){if(!ok7.disabled)setDone('t7');});
+  }
+  var mk=$('mk8');
+  if(mk){
+    mk.addEventListener('click',function(){
+      var po=$('po');
+      try{po.src=poster();po.style.display='block';$('poH').style.display='block';mk.textContent='🖼 重做一张海报';msg('海报出好了，长按保存。');}
+      catch(err){msg('海报没出来，直接截图本页也行。');}
+      $('cp8').disabled=false;
+    });
+    $('cp8').addEventListener('click',function(){
+      doCopy(expoTxt(),function(){
+        var s=$('s8');s.disabled=false;
+        $('cp8').textContent='📋 复制好了（再复制一次）';
+        msg('粘到朋友圈/群/小号草稿里就行。');
+      });
+    });
+    $('s8').addEventListener('click',function(){if(!$('s8').disabled)setDone('t8');});
+  }
+  var tc=$('tc');
+  if(tc){
+    tc.addEventListener('input',function(){$('tcC').textContent=norm(tc.value).length+' / '+norm(st.line).length+' 字';});
+    $('ok9').addEventListener('click',function(){if(norm(tc.value)===norm(st.line))setDone('t9');else fail('回错了。');});
+  }
+  var h10=$('h10');
+  if(h10){
+    var ms10=(hold6()+2)*1000,txt0=h10.textContent;
+    h10.addEventListener('pointerdown',function(e){
+      e.preventDefault();if(t10t||st.done.t10)return;
+      var i=0;h10.classList.add('on');h10.textContent='🟢 '+RANT[0];
+      r10=setInterval(function(){if(!$('h10')){clearInterval(r10);r10=null;return;}i++;h10.textContent='🟢 '+RANT[i%RANT.length];},700);
+      t10t=setTimeout(function(){if(r10){clearInterval(r10);r10=null;}t10t=null;h10.classList.remove('on');setDone('t10');},ms10);
+    });
+    var cut10=function(){if(t10t){clearTimeout(t10t);t10t=null;if(r10){clearInterval(r10);r10=null;}h10.classList.remove('on');h10.textContent=txt0;msg('帽子没按稳，重新按。');}};
+    h10.addEventListener('pointerup',cut10);h10.addEventListener('pointercancel',cut10);h10.addEventListener('pointerleave',cut10);
+  }
+}
+
+function expoTxt(){
+  return '🟢 主人锁 · 第 '+st.round+' 轮｜我：'+st.read+'（耻度 '+st.shame+'｜罚时 +'+st.pen+'s）谁看见谁监督我跪着。';
+}
+
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function wrap(g,txt,x,y,w,lh){
+  var line='',i,ch;
+  for(i=0;i<txt.length;i++){
+    ch=txt.charAt(i);
+    if(g.measureText(line+ch).width>w&&line){g.fillText(line,x,y);y+=lh;line=ch;}
+    else line+=ch;
+  }
+  if(line){g.fillText(line,x,y);y+=lh;}
+  return y;
+}
+function poster(){
+  var W=720,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;
+  var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#13331f');gr.addColorStop(.5,'#060a07');gr.addColorStop(1,'#0a1a11');
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle='#39ff88';g.lineWidth=5;rr(g,26,26,W-52,H-52,34);g.stroke();
+  g.textAlign='center';
+  g.fillStyle='#39ff88';g.font='800 66px ui-rounded,system-ui,sans-serif';g.fillText('认 罪 书',W/2,132);
+  g.fillStyle='#6f8d7c';g.font='600 26px ui-monospace,monospace';g.fillText('第 '+st.round+' 轮 · 主人锁 · 耻度 '+st.shame,W/2,182);
+  g.textAlign='left';g.fillStyle='#dff7e7';g.font='700 39px ui-rounded,system-ui,sans-serif';
+  var y=wrap(g,'「'+st.read+'」',64,286,W-128,60);
+  g.fillStyle='#a9d8bb';g.font='600 32px ui-rounded,system-ui,sans-serif';
+  y=wrap(g,'阿凯今晚来过 · '+st.phrase,64,y+34,W-128,52);
+  g.textAlign='center';g.fillStyle='#39ff88';g.font='800 30px ui-monospace,monospace';
+  g.fillText('🟢 脚归主人 · 帽子戴正',W/2,H-168);
+  g.fillStyle='#6f8d7c';g.font='600 22px ui-monospace,monospace';
+  g.fillText('罚时 +'+st.pen+'s · 逃跑 '+st.esc+' 次 · '+nowStr(),W/2,H-118);
+  g.fillText('未敲对的码，不开的锁。',W/2,H-78);
+  return c.toDataURL('image/png');
+}
+
+function doCopy(t,ok){
+  var fb=function(){
+    try{
+      var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);
+      document.execCommand('copy');document.body.removeChild(ta);
+    }catch(e){}
+    ok();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
 }
 
 function caught(dt){
-  st.esc++;
+  st.esc++;st.shame+=8;
   var add=15+(st.esc-1)*10;
   st.pen+=add;save();paint();beep(660,3);
   var o=$('eov');
   o.innerHTML='<div class="rt">🚨 第 '+st.esc+' 次逃跑被抓 · 加了 '+add+'s</div>'+
-    '<div class="rtext">你出去了 '+Math.max(1,Math.round(dt/1000))+' 秒。<br>想回去，就把这句一字一字打出来：<br><br><b>我逃了，我认罚</b></div>'+
+    '<div class="rtext">你出去了 '+Math.max(1,Math.round(dt/1000))+' 秒。<br>主人说：门里正忙着，你在外面偷看。<br>把这句一字一字打出来才能回去：<br><br><b>我逃了，我认罚</b></div>'+
     '<input id="ei" class="ta" placeholder="在这里打…" autocapitalize="off" autocomplete="off">'+
     '<div class="btn" id="eok" role="button">认罚 · 回去继续</div>';
   o.classList.add('show');
@@ -342,26 +538,34 @@ function caught(dt){
   });
 }
 
+function dark(sec,why){
+  var o=$('dark'),left=sec;
+  var draw=function(){o.innerHTML='<div class="rt">'+why+'</div><div class="dkbig">'+left+'</div><div class="rt" style="color:#6f8d7c;font-weight:600">屏幕锁死 · 跪着别动</div>';};
+  draw();o.classList.add('show');
+  if(dkT)clearInterval(dkT);
+  dkT=setInterval(function(){left--;if(left<=0){clearInterval(dkT);dkT=null;o.classList.remove('show');o.innerHTML='';msg('跪完了，继续。');}else draw();},1000);
+}
+
 function paint(){
   var n=cnt();
-  $('ring').style.background='conic-gradient(var(--acc) '+n/6*360+'deg,#152318 0deg)';
-  $('ringN').textContent=n+'/6';
+  $('ring').style.background='conic-gradient(var(--acc) '+n/N*360+'deg,#152318 0deg)';
+  $('ringN').textContent=n+'/'+N;
   $('lvl').textContent='第 '+st.round+' 轮';
-  $('pen').textContent='罚时 +'+st.pen+'s · 逃跑 '+st.esc+' 次';
+  $('pen').textContent='罚时 +'+st.pen+'s · 逃跑 '+st.esc+' · 耻度 '+st.shame;
   $('wP').textContent='+'+st.pen+'s';
-  $('wE').textContent=st.esc;
+  $('wS').textContent=st.shame;
   if(st.unlocked){
     $('lockT').textContent='已开锁';
     $('sub').textContent='主人的锁开了，截图汇报。';
     $('dot').style.background='var(--acc)';$('dot').style.animation='none';
-  }else if(n>=6){
-    $('sub').textContent='六关全亮，最下面输那 6 位码。';
+  }else if(n>=N){
+    $('sub').textContent='十关全亮，最下面输那 10 位码。';
   }else{
-    $('sub').textContent='过 6 关拿 6 位码；切出去被抓；主人随时抽查。';
+    $('sub').textContent='10 关 10 位码：剧情一段段来，念出来、贴出去、被抽查。';
   }
 }
 
-function paintBuf(){var c=$('codeBox').children;for(var i=0;i<6;i++){c[i].textContent=buf[i]||'';c[i].className=buf[i]?'on':'';}}
+function paintBuf(){var c=$('codeBox').children;for(var i=0;i<N;i++){c[i].textContent=buf[i]||'';c[i].className=buf[i]?'on':'';}}
 
 function buildKeys(){
   var k=$('keys'),h='',i;
@@ -373,9 +577,9 @@ function buildKeys(){
     var dd=b.getAttribute('data-k');
     if(dd==='C'){buf='';paintBuf();return;}
     if(dd==='B'){buf=buf.slice(0,-1);paintBuf();return;}
-    if(buf.length>=6)return;
+    if(buf.length>=N)return;
     buf+=dd;paintBuf();
-    if(buf.length===6){
+    if(buf.length===N){
       if(buf===code())unlock();
       else{buf='';paintBuf();fail('码不对。');}
     }
@@ -388,7 +592,7 @@ function unlock(){
   $('wT').textContent=mm(st.elapsed);
   $('win').style.display='block';
   paint();beep(1320,2);
-  reward(6+(st.round-1),'🔓 终极奖励 · 门开了');
+  reward(N+(st.round-1),'🔓 终极奖励 · 门开了',STORY[((st.round-1)*10+9)%STORY.length]);
 }
 
 function renderPool(){
@@ -419,8 +623,8 @@ function addFiles(files){
 }
 
 function showDmd(){
-  if(st.unlocked||dmdOn||$('rwd').classList.contains('show')||$('eov').classList.contains('show'))return;
-  dmdOn=true;dmdLeft=10;
+  if(st.unlocked||dmdOn||$('rwd').classList.contains('show')||$('eov').classList.contains('show')||$('dark').classList.contains('show'))return;
+  dmdOn=true;dmdLeft=8;
   dmdTxt=DEMAND[Math.floor(Math.random()*DEMAND.length)];
   $('dmdT').textContent='👑 主人抽查（'+dmdLeft+'s）：'+dmdTxt;
   $('dmd').classList.add('show');
@@ -429,7 +633,9 @@ function showDmd(){
 $('dmdOk').addEventListener('click',function(){
   if(!dmdOn)return;
   dmdOn=false;$('dmd').classList.remove('show');
-  msg('乖，主人看到了。');beep(990,1);
+  st.shame+=4;save();paint();
+  msg('乖，主人听到了。');beep(990,1);
+  speech(dmdTxt);
 });
 
 function tick(){
@@ -439,25 +645,28 @@ function tick(){
     dmdLeft--;
     if(dmdLeft<=0){
       dmdOn=false;$('dmd').classList.remove('show');
-      st.pen+=5;save();paint();msg('抽查不回，罚 5s。');beep(180,1);
-      nextDmd=Date.now()+26000;
+      st.pen+=8;st.shame+=2;save();paint();msg('抽查不回，罚 8s + 黑屏罚跪。');beep(180,1);
+      dark(5,'抽查不回 · 罚跪');
+      nextDmd=Date.now()+24000;
     }else{
       $('dmdT').textContent='👑 主人抽查（'+dmdLeft+'s）：'+dmdTxt;
     }
   }else if(Date.now()>=nextDmd){
     showDmd();
-    nextDmd=Date.now()+26000+Math.floor(Math.random()*14000);
+    nextDmd=Date.now()+24000+Math.floor(Math.random()*14000);
   }
 }
+
+document.addEventListener('pointerdown',function(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}wake();},{once:true});
 
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){
     hdAt=Date.now();prevT=document.title;
     if(t3on&&window.__stop3)window.__stop3('人切出去了。');
-    document.title='⏳ 主人：你敢跑？';
+    document.title='⏳ '+st.read.slice(0,14);
     return;
   }
-  document.title=prevT||'主人的锁 · 处刑版';
+  document.title=prevT||'主人的锁 · 绿帽剧情版';
   if(!hdAt||st.unlocked)return;
   var dt=Date.now()-hdAt;hdAt=0;
   if(dt>900)caught(dt);
@@ -476,7 +685,7 @@ $('reset').addEventListener('click',function(){
   paintBuf();render();msg('清零，第 1 轮重来。');
 });
 
-try{var o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&o.digits&&o.digits.length===6)st=o;}catch(e){}
+try{var o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&o.digits&&o.digits.length===N&&o.line)st=o;}catch(e){}
 if(!st)st=fresh(1);
 try{var p=JSON.parse(localStorage.getItem(PK)||'[]');if(Array.isArray(p))pool=p;}catch(e){pool=[];}
 buildKeys();renderPool();
